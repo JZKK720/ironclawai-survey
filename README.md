@@ -2,7 +2,23 @@
 
 AI助理分析能力问卷台，由智方云 CubeCloud.io 维护。
 
-这是一个纯前端静态应用，用于承载 IronclawAI助理 的 9 个核心配置板块问卷，默认以精简模式展示核心问题，支持本地填写、JSON 导入导出、Markdown 导出，以及基于 Docker 的静态部署。
+这是一个纯前端静态应用，用于承载 IronclawAI助理 的 9 个核心配置板块问卷。当前版本默认以精简模式展示核心问题，支持本地填写、JSON 导入导出、Markdown 导出，以及基于 Docker 的静态部署。
+
+## 项目定位
+
+这个仓库用于采集和整理 AI 助理配置资料，覆盖以下 9 个固定板块：
+
+- SOUL
+- IDENTITY
+- USER
+- AGENTS
+- MEMORY
+- TOOLS
+- BOOTSTRAP
+- README
+- HEARTBEAT
+
+每个板块对应一页表单，统一在单页前端中录入，并可导出为结构化内容，便于后续整理、交付或再次导入。
 
 ## 功能概览
 
@@ -12,6 +28,23 @@ AI助理分析能力问卷台，由智方云 CubeCloud.io 维护。
 - 当前页与全部页面 Markdown 导出
 - JSON 导入导出
 - Docker / Docker Compose 部署
+
+## 技术结构
+
+- `index.html`：主页面结构与入口
+- `styles.css`：界面样式与响应式布局
+- `app.js`：问卷 schema、渲染逻辑、导入导出与本地存储
+- `legal.html`：法律与品牌说明页
+- `Dockerfile` / `docker-compose.yml`：静态部署与本地容器运行
+
+## 数据与导出
+
+- 本地草稿保存在浏览器 `localStorage`
+- 默认本地存储键为 `education-analyst-survey-local-v1`
+- 支持 JSON 导出与重新导入
+- 支持当前页 Markdown 导出
+- 支持全部页面 Markdown 汇总导出
+- 精简模式默认隐藏扩展问题，但不会破坏已有导入数据
 
 ## 本地运行
 
@@ -36,6 +69,19 @@ docker compose up --build -d
 ```powershell
 docker compose down
 ```
+
+说明：当前 Docker 镜像会复制静态文件到 nginx 容器中，因此前端文件修改后需要重新 `build` 或 `up --build` 才能在容器中看到更新。
+
+## 开发与协作
+
+建议后续改动统一使用分支和 PR 流程：
+
+1. 从 `main` 创建新分支，例如 `feat/...`、`fix/...`、`chore/...`
+2. 保持单个分支只处理一个主题，避免混入无关改动
+3. 提交前验证本地页面加载、JSON 导入导出、Markdown 导出和 Docker 启动
+4. 推送分支后通过 Pull Request 合并回 `main`
+
+更详细的贡献约定见 `CONTRIBUTING.md`。
 
 ## 许可与品牌
 
