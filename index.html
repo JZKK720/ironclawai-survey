@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronclawAI助理 - AI助理分析能力问卷台</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-shell">
+      <aside class="sidebar panel">
+        <div class="brand-lockup">
+          <p class="eyebrow">AI助理分析能力问卷台</p>
+          <h1>IronclawAI助理</h1>
+          <p class="brand-copy">以 9 个分类 Survey 页面统一承载 AI 助理分析能力配置，默认仅展示核心问题，扩展内容可按需展开。</p>
+        </div>
+
+        <div class="sidebar-stats">
+          <div class="stat-card">
+            <span>板块数量</span>
+            <strong>9</strong>
+          </div>
+          <div class="stat-card">
+            <span>已开始</span>
+            <strong id="started-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>总完成度</span>
+            <strong id="overall-count">0%</strong>
+          </div>
+        </div>
+
+        <div class="page-nav-shell">
+          <nav id="page-nav" class="page-nav" aria-label="Survey 页面导航"></nav>
+        </div>
+
+        <div class="sidebar-foot">
+          <p>存储方式：localStorage</p>
+          <p id="storage-key">education-analyst-survey-local-v1</p>
+          <p>由智方云 CubeCloud.io 维护</p>
+        </div>
+      </aside>
+
+      <main class="main-column">
+        <header class="hero panel">
+          <div class="hero-copy">
+            <p class="eyebrow" id="page-index">板块 1 / 9</p>
+            <h2 id="page-title">SOUL</h2>
+            <p id="page-description"></p>
+            <div class="hero-tags">
+              <span class="tag tag-soft" id="page-mode">精简模式</span>
+              <span class="tag" id="page-file"></span>
+              <span class="tag" id="page-dependency"></span>
+            </div>
+            <p class="hero-note" id="page-mode-copy">默认只显示核心问题；扩展内容可按需展开，且不计入完成度。</p>
+          </div>
+
+          <div class="hero-actions">
+            <button class="button button-secondary" id="mode-toggle-button" type="button">显示扩展内容</button>
+            <button class="button button-primary" id="export-button" type="button">导出 JSON</button>
+            <button class="button button-secondary" id="export-markdown-button" type="button">导出当前 Markdown</button>
+            <button class="button button-secondary" id="export-all-markdown-button" type="button">导出全部 Markdown</button>
+            <button class="button button-secondary" id="import-button" type="button">导入 JSON</button>
+            <button class="button button-ghost" id="clear-page-button" type="button">清空当前页</button>
+            <input id="import-input" type="file" accept="application/json" hidden>
+          </div>
+        </header>
+
+        <section class="restore-banner panel" id="restore-banner" hidden>
+          <div class="restore-copy">
+            <p class="eyebrow">草稿恢复</p>
+            <h3>检测到浏览器本地草稿</h3>
+            <p id="restore-message">当前页面已经恢复到最近一次保存状态。</p>
+          </div>
+          <div class="restore-actions">
+            <button class="button button-secondary" id="dismiss-restore-button" type="button">继续编辑</button>
+            <button class="button button-ghost" id="clear-all-button" type="button">清空全部草稿</button>
+          </div>
+        </section>
+
+        <section class="status-strip panel">
+          <div>
+            <span class="status-label">本地保存状态</span>
+            <strong id="save-status">尚未保存</strong>
+          </div>
+          <div class="progress-metric">
+            <span class="status-label">当前页完成度</span>
+            <strong id="page-progress">0%</strong>
+            <div class="progress-track" aria-hidden="true">
+              <span class="progress-bar" id="page-progress-bar"></span>
+            </div>
+          </div>
+          <div class="progress-metric">
+            <span class="status-label">整体完成度</span>
+            <strong id="overall-progress">0%</strong>
+            <div class="progress-track" aria-hidden="true">
+              <span class="progress-bar progress-bar-warm" id="overall-progress-bar"></span>
+            </div>
+          </div>
+          <div>
+            <span class="status-label">当前页状态</span>
+            <strong id="page-state">空白</strong>
+          </div>
+        </section>
+
+        <section id="form-container" class="form-sections"></section>
+
+        <footer class="site-footer panel">
+          <div class="footer-brand">
+            <strong>IronclawAI助理</strong>
+            <p>AI助理分析能力问卷台，由智方云 CubeCloud.io 设计、发布与维护。</p>
+          </div>
+
+          <div class="footer-meta">
+            <p>Copyright 2026 智方云 CubeCloud.io。代码依据 Apache License 2.0 提供；品牌、商标及相关识别标识权利保留。</p>
+          </div>
+
+          <div class="footer-links">
+            <a class="doc-link" href="legal.html">版权与品牌说明</a>
+          </div>
+        </footer>
+      </main>
+
+      <aside class="inspector panel">
+        <div class="inspector-head">
+          <p class="eyebrow">即时预览</p>
+          <h3>当前板块 JSON</h3>
+          <p>你在表单中的录入会实时写入浏览器本地存储，并在这里显示当前板块的结构化结果。</p>
+        </div>
+        <pre id="json-preview">当前板块尚未填写。</pre>
+      </aside>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>

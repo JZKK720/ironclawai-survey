@@ -1,0 +1,11 @@
+name: ironclawai-survey
+
+services:
+  ironclawai-survey:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ironclawai-survey
+    ports:
+      - "8081:80"
+    restart: unless-stopped
