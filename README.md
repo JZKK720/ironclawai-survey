@@ -1,8 +1,37 @@
 # IronclawAI助理
 
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
+![Frontend: Static](https://img.shields.io/badge/frontend-static%20site-2ea44f)
+![Survey: 9 Pages](https://img.shields.io/badge/survey-9%20pages-0969da)
+![Docker Ready](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
+
 AI助理分析能力问卷台，由智方云 CubeCloud.io 维护。
 
 这是一个纯前端静态应用，用于承载 IronclawAI助理 的 9 个核心配置板块问卷。当前版本默认以精简模式展示核心问题，支持本地填写、JSON 导入导出、Markdown 导出，以及基于 Docker 的静态部署。
+
+## English Overview
+
+This repository contains a static frontend survey app for collecting and exporting AI assistant configuration data across nine fixed categories: SOUL, IDENTITY, USER, AGENTS, MEMORY, TOOLS, BOOTSTRAP, README, and HEARTBEAT.
+
+The app is lean by default, supports local draft persistence in the browser, JSON import/export, current-page and full-project Markdown export, and local deployment through Docker Compose.
+
+### Quick Start
+
+Run with Python:
+
+```powershell
+python -m http.server 5500
+```
+
+Run with Docker Compose:
+
+```powershell
+docker compose up --build -d
+```
+
+Open `http://127.0.0.1:5500/index.html` or `http://127.0.0.1:8081` depending on the mode you use.
+
+For contribution workflow and license or branding constraints, see `CONTRIBUTING.md`, `LICENSE`, `NOTICE`, `BRANDING.md`, and `TRADEMARKS.md`.
 
 ## 项目定位
 
